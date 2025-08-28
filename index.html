@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <h1 class="logo">MyPortfolio</h1>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Hello, I'm <span>C.SAIANJAN REDDY</span></h2>
+      <p>Web Developer | Designer | Tech Explorer</p>
+      <a href="#projects" class="btn">See My Work</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about reveal">
+    <h2>About Me</h2>
+    <p>
+      I'm a passionate CSE student who loves crafting digital solutions.  
+      Skilled in front-end & back-end technologies, always exploring new tools.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="skills reveal">
+    <h2>Skills</h2>
+    <div class="skill-list">
+      <div class="skill">HTML5</div>
+      <div class="skill">CSS3</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+      <div class="skill">Python</div>
+      <div class="skill">SQL</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="projects reveal">
+    <h2>Projects</h2>
+    <div class="project-cards">
+      <div class="card">
+        <h3>Portfolio Website</h3>
+        <p>Responsive personal site with modern UI and animations.</p>
+      </div>
+      <div class="card">
+        <h3>ChatBot</h3>
+        <p>AI-powered chatbot built using Python & NLP libraries.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Traffic Simulation</h3>
+        <p>Data-driven simulation to optimize traffic flow in cities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact reveal">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="C.SAIANJAN REDDY" required>
+      <input type="email" placeholder="chitepusaianjan35@gmail.com" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 saianjan | Built with ❤️</p>
+  </footer>
+
+  <!-- Scroll animation script -->
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+    window.addEventListener("scroll", () => {
+      for (let r of reveals) {
+        let windowHeight = window.innerHeight;
+        let elementTop = r.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 100) {
+          r.classList.add("active");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+<!-- Chatbot Button & Window -->
+<div class="chatbot-container">
+  <div class="chatbot-button">💬</div>
+  <div class="chatbot-window">
+    <div class="chat-header">
+      <h4>ChatBot</h4>
+      <span class="close-btn">×</span>
+    </div>
+    <div class="chat-body" id="chat-body">
+      <p class="bot-msg">Hello! 👋 How can I help you?</p>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="user-input" placeholder="Type a message...">
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+</div>
+<script>
+  const chatbotBtn = document.querySelector(".chatbot-button");
+  const chatbotWindow = document.querySelector(".chatbot-window");
+  const closeBtn = document.querySelector(".close-btn");
+  const sendBtn = document.querySelector("#send-btn");
+  const userInput = document.querySelector("#user-input");
+  const chatBody = document.querySelector("#chat-body");
+
+  // Toggle chatbot window
+  chatbotBtn.addEventListener("click", () => {
+    chatbotWindow.style.display = "flex";
+    chatbotBtn.style.display = "none";
+  });
+  closeBtn.addEventListener("click", () => {
+    chatbotWindow.style.display = "none";
+    chatbotBtn.style.display = "flex";
+  });
+
+  // Simple bot responses
+  function botReply(message) {
+    let reply = "🤖 I’m just a demo bot!";
+    if (message.includes("hello") || message.includes("hi")) {
+      reply = "Hello! 👋 How are you today?";
+    } else if (message.includes("skills")) {
+      reply = "I know HTML, CSS, JavaScript, Python and more!";
+    } else if (message.includes("contact")) {
+      reply = "You can reach me at: yourname@email.com";
+    }
+    return reply;
+  }
+
+  // Handle send
+  sendBtn.addEventListener("click", ()=> {
+    const msg = userInput.value.trim();
+    if (msg) {
+      // User message
+      let userMsg = document.createElement("p");
+      userMsg.className = "user-msg";
+      userMsg.innerText = msg;
+      chatBody.appendChild(userMsg);
+
+      // Bot reply
+      setTimeout(() => {
+        let botMsg = document.createElement("p");
+        botMsg.className = "bot-msg";
+        botMsg.innerText = botReply(msg.toLowerCase());
+        chatBody.appendChild(botMsg);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }, 500);
+
+      userInput.value = "";
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+  });
+</script>
